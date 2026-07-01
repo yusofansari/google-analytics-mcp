@@ -1,5 +1,7 @@
 # Google Analytics 4 (GA4) MCP Server
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) &nbsp; **100% free & open-source**
+
 A [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server that connects **Google Analytics 4** to any MCP-compatible AI client — [Claude](https://claude.ai), [Cursor](https://cursor.com), [Windsurf](https://windsurf.com), [Cline](https://cline.bot), [VS Code](https://code.visualstudio.com), ChatGPT, and more. **44 tools** for traffic analysis, funnels, real-time data, and e-commerce reporting through natural language.
 
 Ask *"how did organic traffic convert last week?"* or *"show my signup funnel drop-off"* and get answers straight from GA4 — no report builder, no exports.
