@@ -11,7 +11,17 @@ from shared.config import BASE_URL
 from shared.database import init_db
 from shared.google_oauth_provider import GoogleOAuthProvider
 from shared.callback_handler import handle_google_callback
+from shared.optional import load
+from shared import annotations
 from shared.asgi_wrapper import create_app
+from shared.tool_logging import create_logging_middleware
+
+# Optional add-ons of the hosted SaveYourClicks connectors; each is None when its
+# file is absent (open-source copy), and the feature is then off.
+help_tool = load("help")
+ai_visibility = load("ai_visibility")
+reconnect_nudge = load("reconnect_nudge")
+connect_page = load("connect_page")
 
 init_db()
 
@@ -20,6 +30,13 @@ SERVICE_PREFIX = f"/mcp/{SERVICE}"
 PORT = 8100
 
 import ga4.server as server  # noqa: E402
+
+if help_tool:
+    help_tool.apply_help(server.mcp, "Google Analytics 4")
+# install is a no-op unless AI_VISIBILITY_ENABLED=1; its wrapper already adds the reconnect line
+if not (ai_visibility and ai_visibility.install(server.mcp, "ga4")) and reconnect_nudge:
+    reconnect_nudge.install(server.mcp)
+annotations.apply(server.mcp, SERVICE)   # last: title + read/write hints on every tool
 
 from mcp.server.auth.settings import AuthSettings, ClientRegistrationOptions
 
@@ -49,10 +66,18 @@ async def google_callback(request):
     return await handle_google_callback(request, CALLBACK_URL)
 
 
+# Optional "Connected" page form (2026-12-11): stores answers, then 303 to the client.
+if connect_page:
+    @server.mcp.custom_route("/connected", methods=["POST"])
+    async def connected(request):
+        return await connect_page.handle_connected(request)
+
+
 if __name__ == "__main__":
     import uvicorn
 
     starlette_app = server.mcp.streamable_http_app()
     app = create_app(starlette_app, SERVICE_PREFIX)
+    app = create_logging_middleware(app, SERVICE_PREFIX, SERVICE)
 
     uvicorn.run(app, host="127.0.0.1", port=PORT, log_level="info")

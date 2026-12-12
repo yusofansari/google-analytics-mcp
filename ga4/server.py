@@ -447,20 +447,25 @@ def run_report_comparison(
         period1_end: First period end date
         period2_start: Second period start date
         period2_end: Second period end date
-        limit: Max rows (default 100)
+        limit: Max rows, one per dimension key with both periods (default 100)
         dimension_filter: Advanced filter dict (see run_report for syntax)
         order_by_metric: Metric to sort by
         order_descending: Sort direction
+
+    Returns: rows with period1_<metric> and period2_<metric> ("0" when the
+        key has no data in that period); row_count (GA4's count, one per key
+        per period); returned_rows.
     """
     request_kwargs = dict(
         property=_prop(property_id),
         date_ranges=[
-            DateRange(start_date=period1_start, end_date=period1_end),
-            DateRange(start_date=period2_start, end_date=period2_end),
+            DateRange(start_date=period1_start, end_date=period1_end, name="period1"),
+            DateRange(start_date=period2_start, end_date=period2_end, name="period2"),
         ],
         dimensions=[Dimension(name=d) for d in dimensions],
         metrics=[Metric(name=m) for m in metrics],
-        limit=limit,
+        # GA4 returns one row per key per period, so fetch both periods' rows
+        limit=min(limit * 2, 250000),
     )
 
     if dimension_filter:
@@ -477,24 +482,39 @@ def run_report_comparison(
 
     dim_headers = [h.name for h in response.dimension_headers]
     met_headers = [h.name for h in response.metric_headers]
-    rows = []
+    # With two date ranges GA4 adds a "dateRange" dimension and returns one
+    # row per key per period, valued by the names above (date_range_N when
+    # unnamed). Join them into one row per key. Labelling every row period1_
+    # here used to hide the second period.
+    dr = dim_headers.index("dateRange") if "dateRange" in dim_headers else None
+    periods = {"period1": "period1", "period2": "period2",
+               "date_range_0": "period1", "date_range_1": "period2"}
+    merged: dict[tuple, dict] = {}
     for row in response.rows:
-        d = {}
-        for i, dv in enumerate(row.dimension_values):
-            d[dim_headers[i]] = dv.value
-        # GA4 returns metrics for each date range sequentially
-        num_metrics = len(met_headers)
-        for i in range(num_metrics):
-            d[f"period1_{met_headers[i]}"] = row.metric_values[i].value
-        for i in range(num_metrics):
-            idx = num_metrics + i
-            if idx < len(row.metric_values):
-                d[f"period2_{met_headers[i]}"] = row.metric_values[idx].value
-        rows.append(d)
+        values = [dv.value for dv in row.dimension_values]
+        key = tuple(v for i, v in enumerate(values) if i != dr)
+        d = merged.get(key)
+        if d is None:
+            d = {h: v for i, (h, v) in enumerate(zip(dim_headers, values)) if i != dr}
+            for p in ("period1", "period2"):
+                for m in met_headers:
+                    d[f"{p}_{m}"] = "0"
+            merged[key] = d
+        if dr is None:
+            # Both periods' metrics in one row, one after the other
+            for i, mv in enumerate(row.metric_values):
+                p = "period1" if i < len(met_headers) else "period2"
+                d[f"{p}_{met_headers[i % len(met_headers)]}"] = mv.value
+        else:
+            p = periods.get(values[dr], values[dr])
+            for i, m in enumerate(met_headers):
+                d[f"{p}_{m}"] = row.metric_values[i].value
+    rows = list(merged.values())[:limit]
 
     return {
         "rows": rows,
         "row_count": response.row_count,
+        "returned_rows": len(rows),
         "period1": f"{period1_start} to {period1_end}",
         "period2": f"{period2_start} to {period2_end}",
     }
