@@ -838,6 +838,7 @@ def check_compatibility(
 
 @mcp.tool()
 def get_traffic_overview(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
 ) -> list[dict]:
@@ -848,6 +849,7 @@ def get_traffic_overview(
         end_date: End date (YYYY-MM-DD or "yesterday", "today")
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["date"],
         metrics=[
             "sessions",
@@ -871,6 +873,7 @@ def get_traffic_overview(
 
 @mcp.tool()
 def get_traffic_sources(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
     limit: int = 20,
@@ -883,6 +886,7 @@ def get_traffic_sources(
         limit: Max rows (default 20)
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["sessionSource", "sessionMedium"],
         metrics=[
             "sessions",
@@ -903,6 +907,7 @@ def get_traffic_sources(
 
 @mcp.tool()
 def get_user_acquisition(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
     limit: int = 20,
@@ -918,6 +923,7 @@ def get_user_acquisition(
         limit: Max rows (default 20)
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["firstUserSource", "firstUserMedium", "firstUserCampaignName"],
         metrics=[
             "totalUsers",
@@ -936,6 +942,7 @@ def get_user_acquisition(
 
 @mcp.tool()
 def get_channel_grouping(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
     limit: int = 20,
@@ -948,6 +955,7 @@ def get_channel_grouping(
         limit: Max rows
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["sessionDefaultChannelGroup"],
         metrics=[
             "sessions",
@@ -968,6 +976,7 @@ def get_channel_grouping(
 
 @mcp.tool()
 def get_campaign_performance(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
     limit: int = 20,
@@ -980,6 +989,7 @@ def get_campaign_performance(
         limit: Max rows (default 20)
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["sessionCampaignName", "sessionSource", "sessionMedium"],
         metrics=[
             "sessions",
@@ -999,6 +1009,7 @@ def get_campaign_performance(
 
 @mcp.tool()
 def get_google_ads_performance(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
     limit: int = 20,
@@ -1011,6 +1022,7 @@ def get_google_ads_performance(
         limit: Max rows
     """
     result = run_report(
+        property_id=property_id,
         dimensions=[
             "sessionGoogleAdsAdGroupName",
             "sessionGoogleAdsQuery",
@@ -1039,6 +1051,7 @@ def get_google_ads_performance(
 
 @mcp.tool()
 def get_top_pages(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
     limit: int = 20,
@@ -1051,6 +1064,7 @@ def get_top_pages(
         limit: Max rows (default 20)
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["pagePath", "pageTitle"],
         metrics=[
             "screenPageViews",
@@ -1070,6 +1084,7 @@ def get_top_pages(
 
 @mcp.tool()
 def get_landing_pages(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
     limit: int = 20,
@@ -1082,6 +1097,7 @@ def get_landing_pages(
         limit: Max rows (default 20)
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["landingPage"],
         metrics=[
             "sessions",
@@ -1102,6 +1118,7 @@ def get_landing_pages(
 
 @mcp.tool()
 def get_page_performance(
+    property_id: str,
     page_path: str,
     start_date: str = "30daysAgo",
     end_date: str = "yesterday",
@@ -1114,6 +1131,7 @@ def get_page_performance(
         end_date: End date
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["date"],
         metrics=[
             "screenPageViews",
@@ -1135,6 +1153,7 @@ def get_page_performance(
 
 @mcp.tool()
 def get_exit_pages(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
     limit: int = 20,
@@ -1147,6 +1166,7 @@ def get_exit_pages(
         limit: Max rows
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["pagePath"],
         metrics=[
             "sessions",
@@ -1170,6 +1190,7 @@ def get_exit_pages(
 
 @mcp.tool()
 def get_user_demographics(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
     limit: int = 20,
@@ -1182,6 +1203,7 @@ def get_user_demographics(
         limit: Max rows (default 20)
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["country"],
         metrics=[
             "totalUsers",
@@ -1201,6 +1223,7 @@ def get_user_demographics(
 
 @mcp.tool()
 def get_user_cities(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
     country: str | None = None,
@@ -1215,6 +1238,7 @@ def get_user_cities(
         limit: Max rows
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["city", "country"],
         metrics=["totalUsers", "sessions", "engagementRate"],
         start_date=start_date,
@@ -1228,6 +1252,7 @@ def get_user_cities(
 
 @mcp.tool()
 def get_user_language(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
     limit: int = 20,
@@ -1240,6 +1265,7 @@ def get_user_language(
         limit: Max rows
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["language"],
         metrics=["totalUsers", "sessions", "engagementRate", "conversions"],
         start_date=start_date,
@@ -1252,6 +1278,7 @@ def get_user_language(
 
 @mcp.tool()
 def get_user_age_gender(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
 ) -> list[dict]:
@@ -1262,6 +1289,7 @@ def get_user_age_gender(
         end_date: End date
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["userAgeBracket", "userGender"],
         metrics=["totalUsers", "sessions", "engagementRate", "conversions"],
         start_date=start_date,
@@ -1273,6 +1301,7 @@ def get_user_age_gender(
 
 @mcp.tool()
 def get_new_vs_returning(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
 ) -> list[dict]:
@@ -1283,6 +1312,7 @@ def get_new_vs_returning(
         end_date: End date
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["newVsReturning"],
         metrics=[
             "totalUsers",
@@ -1306,6 +1336,7 @@ def get_new_vs_returning(
 
 @mcp.tool()
 def get_device_breakdown(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
 ) -> list[dict]:
@@ -1316,6 +1347,7 @@ def get_device_breakdown(
         end_date: End date
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["deviceCategory"],
         metrics=[
             "sessions",
@@ -1333,6 +1365,7 @@ def get_device_breakdown(
 
 @mcp.tool()
 def get_browser_breakdown(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
     limit: int = 15,
@@ -1345,6 +1378,7 @@ def get_browser_breakdown(
         limit: Max rows
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["browser"],
         metrics=[
             "sessions",
@@ -1363,6 +1397,7 @@ def get_browser_breakdown(
 
 @mcp.tool()
 def get_os_breakdown(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
     limit: int = 15,
@@ -1375,6 +1410,7 @@ def get_os_breakdown(
         limit: Max rows
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["operatingSystem"],
         metrics=[
             "sessions",
@@ -1393,6 +1429,7 @@ def get_os_breakdown(
 
 @mcp.tool()
 def get_screen_resolution(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
     limit: int = 15,
@@ -1405,6 +1442,7 @@ def get_screen_resolution(
         limit: Max rows
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["screenResolution", "deviceCategory"],
         metrics=["totalUsers", "sessions", "engagementRate"],
         start_date=start_date,
@@ -1422,6 +1460,7 @@ def get_screen_resolution(
 
 @mcp.tool()
 def get_conversions(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
 ) -> list[dict]:
@@ -1432,6 +1471,7 @@ def get_conversions(
         end_date: End date
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["date", "eventName"],
         metrics=["eventCount", "totalUsers", "eventValue"],
         start_date=start_date,
@@ -1444,6 +1484,7 @@ def get_conversions(
 
 @mcp.tool()
 def get_all_events(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
     limit: int = 50,
@@ -1456,6 +1497,7 @@ def get_all_events(
         limit: Max rows (default 50)
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["eventName"],
         metrics=[
             "eventCount",
@@ -1473,6 +1515,7 @@ def get_all_events(
 
 @mcp.tool()
 def get_event_by_page(
+    property_id: str,
     event_name: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
@@ -1487,6 +1530,7 @@ def get_event_by_page(
         limit: Max rows
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["pagePath"],
         metrics=["eventCount", "totalUsers"],
         start_date=start_date,
@@ -1500,6 +1544,7 @@ def get_event_by_page(
 
 @mcp.tool()
 def get_event_by_source(
+    property_id: str,
     event_name: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
@@ -1514,6 +1559,7 @@ def get_event_by_source(
         limit: Max rows
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["sessionSource", "sessionMedium"],
         metrics=["eventCount", "totalUsers", "conversions"],
         start_date=start_date,
@@ -1527,6 +1573,7 @@ def get_event_by_source(
 
 @mcp.tool()
 def get_ecommerce_overview(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
 ) -> list[dict]:
@@ -1537,6 +1584,7 @@ def get_ecommerce_overview(
         end_date: End date
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["date"],
         metrics=[
             "ecommercePurchases",
@@ -1557,6 +1605,7 @@ def get_ecommerce_overview(
 
 @mcp.tool()
 def get_ecommerce_by_source(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
     limit: int = 20,
@@ -1569,6 +1618,7 @@ def get_ecommerce_by_source(
         limit: Max rows
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["sessionSource", "sessionMedium"],
         metrics=[
             "ecommercePurchases",
@@ -1591,6 +1641,7 @@ def get_ecommerce_by_source(
 
 @mcp.tool()
 def get_engagement_overview(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
 ) -> list[dict]:
@@ -1601,6 +1652,7 @@ def get_engagement_overview(
         end_date: End date
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["date"],
         metrics=[
             "engagementRate",
@@ -1622,6 +1674,7 @@ def get_engagement_overview(
 
 @mcp.tool()
 def get_hourly_traffic(
+    property_id: str,
     start_date: str = "7daysAgo",
     end_date: str = "yesterday",
 ) -> list[dict]:
@@ -1632,6 +1685,7 @@ def get_hourly_traffic(
         end_date: End date
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["hour"],
         metrics=[
             "sessions",
@@ -1649,6 +1703,7 @@ def get_hourly_traffic(
 
 @mcp.tool()
 def get_day_of_week_traffic(
+    property_id: str,
     start_date: str = "30daysAgo",
     end_date: str = "yesterday",
 ) -> list[dict]:
@@ -1659,6 +1714,7 @@ def get_day_of_week_traffic(
         end_date: End date
     """
     result = run_report(
+        property_id=property_id,
         dimensions=["dayOfWeek"],
         metrics=[
             "sessions",

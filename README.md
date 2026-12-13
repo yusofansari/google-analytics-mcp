@@ -6,7 +6,7 @@
 
 | Connector | One-click install |
 |---|---|
-| **Google Analytics 4** (`/mcp/ga4`, 46 tools, read-only) | [![Add to Claude](https://img.shields.io/badge/Claude-Add_connector-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=SaveYourClicks%20Google%20Analytics&connectorUrl=https%3A%2F%2Fsaveyourclicks.com%2Fmcp%2Fga4%3Fvia%3Dgithub) [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=saveyourclicks-ga4&config=eyJ1cmwiOiJodHRwczovL3NhdmV5b3VyY2xpY2tzLmNvbS9tY3AvZ2E0P3ZpYT1naXRodWIifQ%3D%3D) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=for-the-badge)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522saveyourclicks-ga4%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fsaveyourclicks.com%252Fmcp%252Fga4%253Fvia%253Dgithub%2522%257D) [![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_Server-24bfa5?style=for-the-badge)](https://vscode.dev/redirect?url=vscode-insiders%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522saveyourclicks-ga4%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fsaveyourclicks.com%252Fmcp%252Fga4%253Fvia%253Dgithub%2522%257D) |
+| **Google Analytics 4** (`/mcp/ga4`, 27 tools, read-only) | [![Add to Claude](https://img.shields.io/badge/Claude-Add_connector-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=SaveYourClicks%20Google%20Analytics&connectorUrl=https%3A%2F%2Fsaveyourclicks.com%2Fmcp%2Fga4%3Fvia%3Dgithub) [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=saveyourclicks-ga4&config=eyJ1cmwiOiJodHRwczovL3NhdmV5b3VyY2xpY2tzLmNvbS9tY3AvZ2E0P3ZpYT1naXRodWIifQ%3D%3D) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=for-the-badge)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522saveyourclicks-ga4%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fsaveyourclicks.com%252Fmcp%252Fga4%253Fvia%253Dgithub%2522%257D) [![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_Server-24bfa5?style=for-the-badge)](https://vscode.dev/redirect?url=vscode-insiders%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522saveyourclicks-ga4%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fsaveyourclicks.com%252Fmcp%252Fga4%253Fvia%253Dgithub%2522%257D) |
 
 Ask *"how did organic traffic convert last week?"*, *"where do users drop out of my signup funnel?"* or *"how many people are on the site right now?"* and get answers straight from your own GA4 property. No report builder, no exports, no API keys.
 
@@ -42,7 +42,7 @@ Paste this URL into your AI client:
 
 | Connector | URL | Google scope | Tools (hosted) |
 |---|---|---|---|
-| Google Analytics 4 | `https://saveyourclicks.com/mcp/ga4?via=github` | `analytics.readonly` | 46 (all read) |
+| Google Analytics 4 | `https://saveyourclicks.com/mcp/ga4?via=github` | `analytics.readonly` | 27 (all read) |
 
 It uses Streamable HTTP and OAuth 2.1 with dynamic client registration, so every client below only needs the URL; the first connection opens Google sign-in, where you pick the Google account that has access to your GA4 properties. The examples use the server name `saveyourclicks-ga4`.
 
@@ -210,6 +210,8 @@ The free check measures ChatGPT only. To track every AI engine over time (ChatGP
 
 All tools are read-only. Every tool carries a human title and MCP annotations (`readOnlyHint: true`, `destructiveHint: false`), so clients such as Claude and ChatGPT know none of them can change anything.
 
+Reports that differ only in one breakdown are single tools with a selector parameter, such as `get_audience_breakdown` (`dimension`) or `get_traffic_acquisition` (`group_by`). The former one-dimension tools (`get_traffic_sources`, `get_channel_grouping`, `get_campaign_performance`, `get_top_pages`, `get_landing_pages`, `get_exit_pages`, `get_user_demographics`, `get_user_cities`, `get_user_language`, `get_user_age_gender`, `get_new_vs_returning`, `get_device_breakdown`, `get_browser_breakdown`, `get_os_breakdown`, `get_screen_resolution`, `get_hourly_traffic`, `get_day_of_week_traffic`, `get_event_by_page`, `get_event_by_source`, `get_ecommerce_overview`, `get_ecommerce_by_source`, `get_realtime_by_page`, `get_realtime_by_country`, `get_realtime_by_device`, `get_realtime_events`, `get_realtime_by_source`) are no longer listed but still answer when called by name, with the same output. `get_realtime_by_source` answers with a short explanation: GA4's Realtime API has no traffic-source dimension.
+
 **Discovery**
 
 | Tool | Title | What it does | Access |
@@ -234,39 +236,27 @@ All tools are read-only. Every tool carries a human title and MCP annotations (`
 | Tool | Title | What it does | Access |
 |---|---|---|---|
 | `get_traffic_overview` | Get Traffic Overview | Daily sessions, users, page views, bounce rate, duration and engagement | read |
-| `get_traffic_sources` | Get Traffic Sources | Traffic by source and medium | read |
+| `get_traffic_acquisition` | Get Traffic Acquisition | Sessions, users and engagement by `group_by`: source / medium, default channel group or campaign | read |
 | `get_user_acquisition` | Get User Acquisition | The channels that first brought each user | read |
-| `get_channel_grouping` | Get Channel Grouping | Traffic by default channel group (Organic Search, Paid Search, Direct and others) | read |
-| `get_campaign_performance` | Get Campaign Performance | Sessions, users and conversions per campaign | read |
 | `get_google_ads_performance` | Get Google Ads Performance | Google Ads campaigns, ad groups and keywords with GA4 engagement metrics | read |
 
 **Content and pages**
 
 | Tool | Title | What it does | Access |
 |---|---|---|---|
-| `get_top_pages` | Get Top Pages | Top pages by views, with engagement metrics | read |
-| `get_landing_pages` | Get Landing Pages | The pages users enter the site on, and how they perform | read |
+| `get_pages_report` | Get Pages Report | Pages by views, landing pages or exit pages (`page_type`) | read |
 | `get_page_performance` | Get Page Performance | Daily performance of one page | read |
-| `get_exit_pages` | Get Exit Pages | Pages where users most often leave the site | read |
 
 **Users and demographics**
 
 | Tool | Title | What it does | Access |
 |---|---|---|---|
-| `get_user_demographics` | Get User Demographics | Users by country, with engagement metrics | read |
-| `get_user_cities` | Get User Cities | Users by city | read |
-| `get_user_language` | Get User Language | Users by language | read |
-| `get_user_age_gender` | Get User Age and Gender | Users by age and gender (needs Google Signals) | read |
-| `get_new_vs_returning` | Get New vs Returning Users | New and returning users side by side | read |
+| `get_audience_breakdown` | Get Audience Breakdown | Users by one `dimension`: country, city, language, age and gender, new vs returning, device, browser, OS or screen resolution | read |
 
 **Technology and devices**
 
 | Tool | Title | What it does | Access |
 |---|---|---|---|
-| `get_device_breakdown` | Get Device Breakdown | Desktop, mobile and tablet | read |
-| `get_browser_breakdown` | Get Browser Breakdown | Users by browser | read |
-| `get_os_breakdown` | Get OS Breakdown | Users by operating system | read |
-| `get_screen_resolution` | Get Screen Resolution | Users by screen resolution | read |
 
 **Events and conversions**
 
@@ -274,29 +264,22 @@ All tools are read-only. Every tool carries a human title and MCP annotations (`
 |---|---|---|---|
 | `get_conversions` | Get Conversions | Conversion events by date | read |
 | `get_all_events` | Get All Events | Every event in the property, with counts | read |
-| `get_event_by_page` | Get Event by Page | One event broken down by page | read |
-| `get_event_by_source` | Get Event by Source | One event broken down by traffic source | read |
-| `get_ecommerce_overview` | Get Ecommerce Overview | Revenue, transactions and average purchase value by date | read |
-| `get_ecommerce_by_source` | Get Ecommerce by Source | Which traffic sources bring revenue | read |
+| `get_event_breakdown` | Get Event Breakdown | One event split by page or by traffic source (`by`) | read |
+| `get_ecommerce_report` | Get E-commerce Report | Revenue, transactions and average purchase value per day or per source (`group_by`) | read |
 
 **Engagement**
 
 | Tool | Title | What it does | Access |
 |---|---|---|---|
 | `get_engagement_overview` | Get Engagement Overview | Engagement rate, duration and events per session by date | read |
-| `get_hourly_traffic` | Get Hourly Traffic | Traffic by hour of day | read |
-| `get_day_of_week_traffic` | Get Day of Week Traffic | Traffic by day of week | read |
+| `get_traffic_by_time` | Get Traffic by Time | Traffic by hour of day or by day of week (`granularity`) | read |
 
 **Real-time**
 
 | Tool | Title | What it does | Access |
 |---|---|---|---|
 | `get_realtime_users` | Get Realtime Users | Active users right now | read |
-| `get_realtime_by_page` | Get Realtime Users by Page | Active users by page | read |
-| `get_realtime_by_source` | Get Realtime Users by Source | Active users by traffic source | read |
-| `get_realtime_by_country` | Get Realtime Users by Country | Active users by country | read |
-| `get_realtime_by_device` | Get Realtime Users by Device | Active users by device | read |
-| `get_realtime_events` | Get Realtime Events | Events happening right now | read |
+| `get_realtime_breakdown` | Get Real-time Breakdown | Users active in the last 30 minutes by page, country, device or event | read |
 | `get_realtime_last_minutes` | Get Realtime Users per Minute | Active users for each of the last N minutes | read |
 
 **Hosted extras** (hosted connector only, not in this repository)
@@ -306,7 +289,7 @@ All tools are read-only. Every tool carries a human title and MCP annotations (`
 | `check_ai_visibility` | Check AI Visibility (ChatGPT) | The [free AI visibility check](#free-ai-visibility-check-hosted-connector): mention rate, position, citations, competitors and sources in ChatGPT answers | read |
 | `get_professional_help` | Get Professional Help | Contact options for hands-on analytics or SEO help; used only when you ask for it | read |
 
-**Counts:** hosted connector 46 tools (44 GA4 tools and 2 extras), all read-only. This repository: 44 tools, all read-only.
+**Counts:** hosted connector 27 tools (25 GA4 tools and 2 extras), all read-only. This repository: 25 tools, all read-only.
 
 ## Privacy and security
 
@@ -324,7 +307,7 @@ All tools are read-only. Every tool carries a human title and MCP annotations (`
 |---|---|---|
 | Setup | Paste a URL, sign in with Google | Your own Google Cloud project, OAuth client and HTTPS server |
 | Cost | Free | Free (MIT); you pay for your own hosting |
-| Tools | 46 (all read) | 44 (all read) |
+| Tools | 27 (all read) | 25 (all read) |
 | Free AI visibility check (`check_ai_visibility`) | Yes | No |
 | `get_professional_help` | Yes | No |
 | Standard, pivot, cohort, funnel and real-time reports | Yes | Yes |
@@ -387,7 +370,7 @@ tests/        annotation checks
 
 ## Run locally over stdio (Docker or Python)
 
-For MCP clients that start a local process instead of connecting to a URL. This mode has no OAuth server and no web host: it uses one Google account, given as a refresh token. Without any Google settings the server still starts and lists its 44 tools, so you can inspect it first.
+For MCP clients that start a local process instead of connecting to a URL. This mode has no OAuth server and no web host: it uses one Google account, given as a refresh token. Without any Google settings the server still starts and lists its 25 tools, so you can inspect it first.
 
 ```bash
 docker build -t ga4-mcp .
@@ -458,8 +441,8 @@ No. It runs on the hosted connector only, because it calls Outbloom's API with a
 
 ## Related servers
 
-- [**google-search-console-mcp**](https://github.com/yusofansari/google-search-console-mcp): Google Search Console MCP server with Google AI Overviews data. Hosted connectors `https://saveyourclicks.com/mcp/gsc?via=github` (45 tools, read-only) and `https://saveyourclicks.com/mcp/gsc-full?via=github` (47 tools, with sitemap and property changes).
-- [**google-ads-mcp**](https://github.com/yusofansari/google-ads-mcp): Google Ads MCP server with guarded writes and manager (MCC) accounts. Hosted connector `https://saveyourclicks.com/mcp/gads?via=github` (62 tools).
+- [**google-search-console-mcp**](https://github.com/yusofansari/google-search-console-mcp): Google Search Console MCP server with Google AI Overviews data. Hosted connectors `https://saveyourclicks.com/mcp/gsc?via=github` (36 tools, read-only) and `https://saveyourclicks.com/mcp/gsc-full?via=github` (38 tools, with sitemap and property changes).
+- [**google-ads-mcp**](https://github.com/yusofansari/google-ads-mcp): Google Ads MCP server with guarded writes and manager (MCC) accounts. Hosted connector `https://saveyourclicks.com/mcp/gads?via=github` (49 tools).
 
 ## License
 

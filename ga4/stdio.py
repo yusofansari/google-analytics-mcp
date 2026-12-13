@@ -15,10 +15,11 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ["MCP_TRANSPORT"] = "stdio"
 
-from shared import annotations  # noqa: E402
+from shared import annotations, tool_design  # noqa: E402
 
 import ga4.server as server  # noqa: E402
 
+tool_design.apply(server.mcp, "ga4")   # consolidated tools, parameter docs, descriptions
 annotations.apply(server.mcp, "ga4")   # title + read/write hints on every tool
 
 
