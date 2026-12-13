@@ -6,7 +6,7 @@
 
 | Connector | One-click install |
 |---|---|
-| **Google Analytics 4** (`/mcp/ga4`, 46 tools, read-only) | [![Add to Claude](https://img.shields.io/badge/Claude-Add_connector-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=SaveYourClicks%20Google%20Analytics&connectorUrl=https%3A%2F%2Fsaveyourclicks.com%2Fmcp%2Fga4) [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=saveyourclicks-ga4&config=eyJ1cmwiOiJodHRwczovL3NhdmV5b3VyY2xpY2tzLmNvbS9tY3AvZ2E0In0%3D) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=for-the-badge)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522saveyourclicks-ga4%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fsaveyourclicks.com%252Fmcp%252Fga4%2522%257D) [![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_Server-24bfa5?style=for-the-badge)](https://vscode.dev/redirect?url=vscode-insiders%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522saveyourclicks-ga4%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fsaveyourclicks.com%252Fmcp%252Fga4%2522%257D) |
+| **Google Analytics 4** (`/mcp/ga4`, 46 tools, read-only) | [![Add to Claude](https://img.shields.io/badge/Claude-Add_connector-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=SaveYourClicks%20Google%20Analytics&connectorUrl=https%3A%2F%2Fsaveyourclicks.com%2Fmcp%2Fga4%3Fvia%3Dgithub) [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=saveyourclicks-ga4&config=eyJ1cmwiOiJodHRwczovL3NhdmV5b3VyY2xpY2tzLmNvbS9tY3AvZ2E0P3ZpYT1naXRodWIifQ%3D%3D) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=for-the-badge)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522saveyourclicks-ga4%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fsaveyourclicks.com%252Fmcp%252Fga4%253Fvia%253Dgithub%2522%257D) [![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_Server-24bfa5?style=for-the-badge)](https://vscode.dev/redirect?url=vscode-insiders%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522saveyourclicks-ga4%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fsaveyourclicks.com%252Fmcp%252Fga4%253Fvia%253Dgithub%2522%257D) |
 
 Ask *"how did organic traffic convert last week?"*, *"where do users drop out of my signup funnel?"* or *"how many people are on the site right now?"* and get answers straight from your own GA4 property. No report builder, no exports, no API keys.
 
@@ -40,7 +40,7 @@ Paste this URL into your AI client:
 
 | Connector | URL | Google scope | Tools (hosted) |
 |---|---|---|---|
-| Google Analytics 4 | `https://saveyourclicks.com/mcp/ga4` | `analytics.readonly` | 46 (all read) |
+| Google Analytics 4 | `https://saveyourclicks.com/mcp/ga4?via=github` | `analytics.readonly` | 46 (all read) |
 
 It uses Streamable HTTP and OAuth 2.1 with dynamic client registration, so every client below only needs the URL; the first connection opens Google sign-in, where you pick the Google account that has access to your GA4 properties. The examples use the server name `saveyourclicks-ga4`.
 
@@ -54,7 +54,7 @@ Or by hand:
 
 1. Open **Customize → Connectors** ([claude.ai/customize/connectors](https://claude.ai/customize/connectors)). Claude Desktop has the same screen.
 2. Click **+ Add** → **Add custom connector**.
-3. Paste `https://saveyourclicks.com/mcp/ga4` and click **Add**, then **Connect** and sign in with Google.
+3. Paste `https://saveyourclicks.com/mcp/ga4?via=github` and click **Add**, then **Connect** and sign in with Google.
 4. In a chat, turn it on under **+** → **Connectors**.
 
 Connectors are saved to your Claude account, so they also show up in Claude Desktop, the mobile apps and Claude Code. The Free plan allows one custom connector. On Team and Enterprise plans, an Owner adds the connector under **Organization settings → Connectors**, then members click **Connect**.
@@ -67,7 +67,7 @@ One click: use the **Add to Cursor** button above (the install link still uses t
 {
   "mcpServers": {
     "saveyourclicks-ga4": {
-      "url": "https://saveyourclicks.com/mcp/ga4"
+      "url": "https://saveyourclicks.com/mcp/ga4?via=github"
     }
   }
 }
@@ -76,13 +76,13 @@ One click: use the **Add to Cursor** button above (the install link still uses t
 Save the file; the server appears under **Customize → MCPs** and asks you to sign in on first use. In the Grok Build terminal app:
 
 ```bash
-grok mcp add --transport http saveyourclicks-ga4 https://saveyourclicks.com/mcp/ga4
+grok mcp add --transport http saveyourclicks-ga4 https://saveyourclicks.com/mcp/ga4?via=github
 ```
 
 ### ChatGPT
 
 1. Open **Plugins** ([chatgpt.com/plugins](https://chatgpt.com/plugins)) → **+** → **Add custom MCP server**.
-2. Enter a name (for example "SaveYourClicks Google Analytics") and the server URL `https://saveyourclicks.com/mcp/ga4`.
+2. Enter a name (for example "SaveYourClicks Google Analytics") and the server URL `https://saveyourclicks.com/mcp/ga4?via=github`.
 3. Authentication: **OAuth**, and leave the client credentials empty.
 4. Tick **I understand and want to continue**, then **Create as a plugin**, install it and sign in with Google.
 5. In a chat, type `@` and pick it.
@@ -98,7 +98,7 @@ One click: use the **Install in VS Code** or **VS Code Insiders** button above. 
   "servers": {
     "saveyourclicks-ga4": {
       "type": "http",
-      "url": "https://saveyourclicks.com/mcp/ga4"
+      "url": "https://saveyourclicks.com/mcp/ga4?via=github"
     }
   }
 }
@@ -107,7 +107,7 @@ One click: use the **Install in VS Code** or **VS Code Insiders** button above. 
 From a terminal:
 
 ```bash
-code --add-mcp '{"name":"saveyourclicks-ga4","type":"http","url":"https://saveyourclicks.com/mcp/ga4"}'
+code --add-mcp '{"name":"saveyourclicks-ga4","type":"http","url":"https://saveyourclicks.com/mcp/ga4?via=github"}'
 ```
 
 MCP works on Copilot Free, Pro, Pro+ and Max. On Copilot Business and Enterprise, an admin must turn on the "MCP servers in Copilot" policy (off by default).
@@ -115,7 +115,7 @@ MCP works on Copilot Free, Pro, Pro+ and Max. On Copilot Business and Enterprise
 ### Claude Code
 
 ```bash
-claude mcp add --transport http --scope user saveyourclicks-ga4 https://saveyourclicks.com/mcp/ga4
+claude mcp add --transport http --scope user saveyourclicks-ga4 https://saveyourclicks.com/mcp/ga4?via=github
 ```
 
 Then start `claude`, run `/mcp`, pick the server and sign in with Google. If you already added the connector on claude.ai with the same account, it is there already. Claude Code needs a paid Claude plan or a Console (API) account.
@@ -123,7 +123,7 @@ Then start `claude`, run `/mcp`, pick the server and sign in with Google. If you
 ### Codex (CLI, IDE extension, ChatGPT desktop app)
 
 ```bash
-codex mcp add saveyourclicks-ga4 --url https://saveyourclicks.com/mcp/ga4
+codex mcp add saveyourclicks-ga4 --url https://saveyourclicks.com/mcp/ga4?via=github
 codex mcp login saveyourclicks-ga4
 ```
 
@@ -131,7 +131,7 @@ Or in `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.saveyourclicks-ga4]
-url = "https://saveyourclicks.com/mcp/ga4"
+url = "https://saveyourclicks.com/mcp/ga4?via=github"
 ```
 
 The Codex CLI, the Codex IDE extension and the ChatGPT desktop app share this config. In the desktop app you can also use **Settings → MCP servers → Add server** (Streamable HTTP). Codex is included in every ChatGPT plan, Free and Go too.
@@ -144,20 +144,20 @@ Any client that supports remote MCP servers over Streamable HTTP with OAuth work
 - **Grok (grok.com):** [grok.com/connectors](https://grok.com/connectors) → **New Connector** → **Custom** → paste the URL → sign in. On Grok Business and Enterprise, an admin adds the connector first in console.x.ai.
 - **Devin Desktop (formerly Windsurf):** `~/.config/devin/mcp_config.json` or `.devin/mcp_config.json`:
   ```json
-  { "mcpServers": { "saveyourclicks-ga4": { "url": "https://saveyourclicks.com/mcp/ga4", "transport": "http" } } }
+  { "mcpServers": { "saveyourclicks-ga4": { "url": "https://saveyourclicks.com/mcp/ga4?via=github", "transport": "http" } } }
   ```
-- **Devin CLI:** `devin mcp add -s user saveyourclicks-ga4 https://saveyourclicks.com/mcp/ga4`, then `devin mcp login saveyourclicks-ga4`.
+- **Devin CLI:** `devin mcp add -s user saveyourclicks-ga4 https://saveyourclicks.com/mcp/ga4?via=github`, then `devin mcp login saveyourclicks-ga4`.
 - **Devin (app.devin.ai):** **Customize → MCPs** → **+** → **New MCP** → transport **HTTP** → URL → Authentication **Automatic** → **Add** → **Connect**. Choose **Access: Personal** so each member signs in with their own Google account.
 - **Kilo Code:** **Settings → MCP** → **Add Server** → **Remote (HTTP)**, or `kilo.jsonc`:
   ```json
-  { "mcp": { "saveyourclicks-ga4": { "type": "remote", "url": "https://saveyourclicks.com/mcp/ga4", "enabled": true } } }
+  { "mcp": { "saveyourclicks-ga4": { "type": "remote", "url": "https://saveyourclicks.com/mcp/ga4?via=github", "enabled": true } } }
   ```
-- **Cline:** **MCP Servers** → **Remote Servers** → name, URL, transport **Streamable HTTP**. In `cline_mcp_settings.json` set `"type": "streamableHttp"` (without it Cline assumes SSE). CLI: `cline mcp add saveyourclicks-ga4 https://saveyourclicks.com/mcp/ga4 --transport http --yes`, then `cline mcp` → **Authorize OAuth**.
-- **Antigravity (CLI, app, IDE):** `agy mcp add --type http saveyourclicks-ga4 https://saveyourclicks.com/mcp/ga4`, or `"serverUrl": "https://saveyourclicks.com/mcp/ga4"` in `mcp_config.json`, then `/mcp` → **Authenticate**.
-- **Gemini CLI:** `gemini mcp add --transport http saveyourclicks-ga4 https://saveyourclicks.com/mcp/ga4` (in `settings.json` use `httpUrl`, not `url`), then `/mcp auth saveyourclicks-ga4`.
-- **Zed:** **Settings → AI → MCP Servers** → **Add Remote Server**, or `"context_servers": { "saveyourclicks-ga4": { "url": "https://saveyourclicks.com/mcp/ga4" } }`.
+- **Cline:** **MCP Servers** → **Remote Servers** → name, URL, transport **Streamable HTTP**. In `cline_mcp_settings.json` set `"type": "streamableHttp"` (without it Cline assumes SSE). CLI: `cline mcp add saveyourclicks-ga4 https://saveyourclicks.com/mcp/ga4?via=github --transport http --yes`, then `cline mcp` → **Authorize OAuth**.
+- **Antigravity (CLI, app, IDE):** `agy mcp add --type http saveyourclicks-ga4 https://saveyourclicks.com/mcp/ga4?via=github`, or `"serverUrl": "https://saveyourclicks.com/mcp/ga4?via=github"` in `mcp_config.json`, then `/mcp` → **Authenticate**.
+- **Gemini CLI:** `gemini mcp add --transport http saveyourclicks-ga4 https://saveyourclicks.com/mcp/ga4?via=github` (in `settings.json` use `httpUrl`, not `url`), then `/mcp auth saveyourclicks-ga4`.
+- **Zed:** **Settings → AI → MCP Servers** → **Add Remote Server**, or `"context_servers": { "saveyourclicks-ga4": { "url": "https://saveyourclicks.com/mcp/ga4?via=github" } }`.
 - **goose:** **Extensions** → **Add custom extension** → type **Streamable HTTP** → URL.
-- **LM Studio (0.3.17+):** [one-click install link](https://lmstudio.ai/install-mcp?name=saveyourclicks-ga4&config=eyJ1cmwiOiJodHRwczovL3NhdmV5b3VyY2xpY2tzLmNvbS9tY3AvZ2E0In0%3D), or `"url"` in `~/.lmstudio/mcp.json`. Tool use depends on the local model you load.
+- **LM Studio (0.3.17+):** [one-click install link](https://lmstudio.ai/install-mcp?name=saveyourclicks-ga4&config=eyJ1cmwiOiJodHRwczovL3NhdmV5b3VyY2xpY2tzLmNvbS9tY3AvZ2E0P3ZpYT1naXRodWIifQ%3D%3D), or `"url"` in `~/.lmstudio/mcp.json`. Tool use depends on the local model you load.
 - **Raycast (Pro):** **Install MCP Server** → transport **HTTP** → URL → OAuth type **Dynamic** → **Sign In**.
 - **Perplexity (Pro, Enterprise):** **Account settings → Connectors** → **+ Custom connector** → **Remote** → URL; under **Advanced** choose OAuth and Streamable HTTP.
 - **Microsoft Copilot Studio:** agent → **Tools** → **Add a tool** → **New tool** → **Model Context Protocol** → URL → **OAuth 2.0**, type **Dynamic discovery**.
@@ -417,8 +417,8 @@ No. It runs on the hosted connector only, because it calls Outbloom's API with a
 
 ## Related servers
 
-- [**google-search-console-mcp**](https://github.com/yusofansari/google-search-console-mcp): Google Search Console MCP server with Google AI Overviews data. Hosted connectors `https://saveyourclicks.com/mcp/gsc` (45 tools, read-only) and `https://saveyourclicks.com/mcp/gsc-full` (47 tools, with sitemap and property changes).
-- [**google-ads-mcp**](https://github.com/yusofansari/google-ads-mcp): Google Ads MCP server with guarded writes and manager (MCC) accounts. Hosted connector `https://saveyourclicks.com/mcp/gads` (62 tools).
+- [**google-search-console-mcp**](https://github.com/yusofansari/google-search-console-mcp): Google Search Console MCP server with Google AI Overviews data. Hosted connectors `https://saveyourclicks.com/mcp/gsc?via=github` (45 tools, read-only) and `https://saveyourclicks.com/mcp/gsc-full?via=github` (47 tools, with sitemap and property changes).
+- [**google-ads-mcp**](https://github.com/yusofansari/google-ads-mcp): Google Ads MCP server with guarded writes and manager (MCC) accounts. Hosted connector `https://saveyourclicks.com/mcp/gads?via=github` (62 tools).
 
 ## License
 
