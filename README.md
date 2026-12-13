@@ -2,7 +2,7 @@
 
 **Free hosted Google Analytics 4 MCP connector for Claude, ChatGPT, Grok Build (formerly Cursor), VS Code, Codex and any MCP client, plus the open-source Python server behind it.** Ask about traffic, conversions, funnels, e-commerce and real-time users in plain language, and run a free check of how often ChatGPT mentions your site.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![Free hosted connector](https://img.shields.io/badge/Hosted_connector-Free-22c55e)](https://saveyourclicks.com/mcp/google-analytics/) [![Free AI visibility check](https://img.shields.io/badge/AI_visibility_check-Free-8b5cf6)](#free-ai-visibility-check-hosted-connector) [![MCP: Streamable HTTP + OAuth 2.1](https://img.shields.io/badge/MCP-Streamable_HTTP_%2B_OAuth_2.1-3b82f6)](https://modelcontextprotocol.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![Free hosted connector](https://img.shields.io/badge/Hosted_connector-Free-22c55e)](https://saveyourclicks.com/mcp/google-analytics/) [![Free AI visibility check](https://img.shields.io/badge/AI_visibility_check-Free-8b5cf6)](#free-ai-visibility-check-hosted-connector) [![MCP: Streamable HTTP + OAuth 2.1](https://img.shields.io/badge/MCP-Streamable_HTTP_%2B_OAuth_2.1-3b82f6)](https://modelcontextprotocol.io/) [![yusofansari/google-analytics-mcp MCP server](https://glama.ai/mcp/servers/yusofansari/google-analytics-mcp/badges/score.svg)](https://glama.ai/mcp/servers/yusofansari/google-analytics-mcp)
 
 | Connector | One-click install |
 |---|---|
@@ -20,6 +20,8 @@ Ask *"how did organic traffic convert last week?"*, *"where do users drop out of
 - [Privacy and security](#privacy-and-security)
 - [Hosted or self-hosted?](#hosted-or-self-hosted)
 - [Self-host quick start](#self-host-quick-start)
+- [Run locally over stdio (Docker or Python)](#run-locally-over-stdio-docker-or-python)
+- [Glama](#glama)
 - [FAQ](#faq)
 - [Related servers](#related-servers)
 
@@ -375,13 +377,52 @@ python tests/test_annotations.py --env .env     # titles and read-only annotatio
 **Layout**
 
 ```
-ga4/          GA4 server: tools (server.py) and entry point (run.py)
+ga4/          GA4 server: tools (server.py), HTTP entry point (run.py) and stdio entry point (stdio.py)
 shared/       OAuth 2.1 provider, Google callback, SQLite token store, annotations, tool-call log, config
 deploy/       systemd and nginx examples
 tests/        annotation checks
 ```
 
 **How it works:** the server is built on FastMCP (MCP Python SDK). It acts as an OAuth 2.1 authorization server for your AI client (dynamic client registration, PKCE) and hands the user on to Google's consent screen. Google tokens stay on the server; the client only gets its own MCP token. Each tool call uses the signed-in user's Google token to query the Google Analytics Data API (reports and real-time) or Admin API (property list) and returns the result directly.
+
+## Run locally over stdio (Docker or Python)
+
+For MCP clients that start a local process instead of connecting to a URL. This mode has no OAuth server and no web host: it uses one Google account, given as a refresh token. Without any Google settings the server still starts and lists its 44 tools, so you can inspect it first.
+
+```bash
+docker build -t ga4-mcp .
+docker run -i --rm \
+  -e GOOGLE_CLIENT_ID=... -e GOOGLE_CLIENT_SECRET=... -e GOOGLE_REFRESH_TOKEN=... \
+  ga4-mcp
+
+# or without Docker, after pip install -r requirements.txt
+python ga4/stdio.py
+```
+
+| Variable | Required | Meaning |
+|---|---|---|
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | to call tools | An OAuth client of your own (Google Cloud project with the Google Analytics Data API and Google Analytics Admin API enabled) |
+| `GOOGLE_REFRESH_TOKEN` | to call tools | A refresh token of that client with the scope `https://www.googleapis.com/auth/analytics.readonly`. One way to get it: add `https://developers.google.com/oauthplayground` as a redirect URI of the client, then use the [OAuth 2.0 Playground](https://developers.google.com/oauthplayground) with "Use your own OAuth credentials" |
+
+Client configuration (Claude Desktop, Cursor and others use the same shape):
+
+```json
+{
+  "mcpServers": {
+    "ga4-mcp": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-e", "GOOGLE_CLIENT_ID", "-e", "GOOGLE_CLIENT_SECRET", "-e", "GOOGLE_REFRESH_TOKEN", "ga4-mcp"],
+      "env": { "GOOGLE_CLIENT_ID": "...", "GOOGLE_CLIENT_SECRET": "...", "GOOGLE_REFRESH_TOKEN": "..." }
+    }
+  }
+}
+```
+
+## Glama
+
+[![yusofansari/google-analytics-mcp MCP server](https://glama.ai/mcp/servers/yusofansari/google-analytics-mcp/badges/score.svg)](https://glama.ai/mcp/servers/yusofansari/google-analytics-mcp)
+
+This server is listed on [Glama](https://glama.ai/mcp/servers/yusofansari/google-analytics-mcp). The listing lets you browse its tools, check its quality score and try it in the browser with the [MCP Inspector](https://glama.ai/mcp/inspector) before you install anything. The free hosted version is listed there as well: [SaveYourClicks Google Analytics 4](https://glama.ai/mcp/connectors/com.saveyourclicks/google-analytics).
 
 ## FAQ
 
