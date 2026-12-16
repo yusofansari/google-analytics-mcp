@@ -6,7 +6,8 @@
 
 | Connector | One-click install |
 |---|---|
-| **Google Analytics 4** (`/mcp/ga4`, 27 tools, read-only) | [![Add to Claude](https://img.shields.io/badge/Claude-Add_connector-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=SaveYourClicks%20Google%20Analytics&connectorUrl=https%3A%2F%2Fsaveyourclicks.com%2Fmcp%2Fga4%3Fvia%3Dgithub) [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=saveyourclicks-ga4&config=eyJ1cmwiOiJodHRwczovL3NhdmV5b3VyY2xpY2tzLmNvbS9tY3AvZ2E0P3ZpYT1naXRodWIifQ%3D%3D) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=for-the-badge)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522saveyourclicks-ga4%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fsaveyourclicks.com%252Fmcp%252Fga4%253Fvia%253Dgithub%2522%257D) [![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_Server-24bfa5?style=for-the-badge)](https://vscode.dev/redirect?url=vscode-insiders%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522saveyourclicks-ga4%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fsaveyourclicks.com%252Fmcp%252Fga4%253Fvia%253Dgithub%2522%257D) |
+| **Read-only** (`/mcp/ga4`, 27 tools) | [![Add to Claude](https://img.shields.io/badge/Claude-Add_connector-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=SaveYourClicks%20Google%20Analytics&connectorUrl=https%3A%2F%2Fsaveyourclicks.com%2Fmcp%2Fga4%3Fvia%3Dgithub) [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=saveyourclicks-ga4&config=eyJ1cmwiOiJodHRwczovL3NhdmV5b3VyY2xpY2tzLmNvbS9tY3AvZ2E0P3ZpYT1naXRodWIifQ%3D%3D) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=for-the-badge)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522saveyourclicks-ga4%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fsaveyourclicks.com%252Fmcp%252Fga4%253Fvia%253Dgithub%2522%257D) [![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_Server-24bfa5?style=for-the-badge)](https://vscode.dev/redirect?url=vscode-insiders%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522saveyourclicks-ga4%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fsaveyourclicks.com%252Fmcp%252Fga4%253Fvia%253Dgithub%2522%257D) |
+| **Full access** (`/mcp/ga4-full`, 43 tools) | [![Add to Claude](https://img.shields.io/badge/Claude-Add_connector-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=SaveYourClicks%20Google%20Analytics%20%28full%29&connectorUrl=https%3A%2F%2Fsaveyourclicks.com%2Fmcp%2Fga4-full%3Fvia%3Dgithub) [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=saveyourclicks-ga4-full&config=eyJ1cmwiOiJodHRwczovL3NhdmV5b3VyY2xpY2tzLmNvbS9tY3AvZ2E0LWZ1bGw%2FdmlhPWdpdGh1YiJ9) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=for-the-badge)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522saveyourclicks-ga4-full%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fsaveyourclicks.com%252Fmcp%252Fga4-full%253Fvia%253Dgithub%2522%257D) [![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_Server-24bfa5?style=for-the-badge)](https://vscode.dev/redirect?url=vscode-insiders%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522saveyourclicks-ga4-full%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fsaveyourclicks.com%252Fmcp%252Fga4-full%253Fvia%253Dgithub%2522%257D) |
 
 Ask *"how did organic traffic convert last week?"*, *"where do users drop out of my signup funnel?"* or *"how many people are on the site right now?"* and get answers straight from your own GA4 property. No report builder, no exports, no API keys.
 
@@ -17,6 +18,7 @@ Ask *"how did organic traffic convert last week?"*, *"where do users drop out of
 - [Free AI visibility check (hosted connector)](#free-ai-visibility-check-hosted-connector)
 - [What you can ask](#what-you-can-ask)
 - [Tools](#tools)
+- [Write tools and safety (full access)](#write-tools-and-safety-full-access)
 - [Privacy and security](#privacy-and-security)
 - [Hosted or self-hosted?](#hosted-or-self-hosted)
 - [Self-host quick start](#self-host-quick-start)
@@ -29,24 +31,27 @@ Ask *"how did organic traffic convert last week?"*, *"where do users drop out of
 
 - **Free hosted connector, nothing to install.** Paste a URL into your AI client and sign in with Google. No API key, no Google Cloud project, no local Python.
 - **Works with any MCP client** that supports remote servers: Claude (web, Desktop, mobile, Claude Code), ChatGPT, Grok Build (formerly Cursor), VS Code with GitHub Copilot, Codex, Grok, Devin, Kilo Code, Cline, Zed and more.
-- **Read-only by design.** The connector uses the `analytics.readonly` scope and every tool is a read tool, so it cannot change your GA4 settings or data.
+- **Two connectors.** Read-only for analysis (`analytics.readonly`, every tool is a read tool), or full access (adds `analytics.edit`) to also manage key events, custom dimensions and metrics, data retention, web data streams, Google Ads links and new properties from chat, each change confirmed by you first.
 - **Every GA4 report type:** standard, comparison, pivot, cohort, funnel and batch reports, plus ready-made tools for traffic sources, landing pages, events, conversions, e-commerce, demographics, devices and real-time users.
 - **Accurate custom reports.** The assistant can look up every dimension and metric of your property and check that they work together before it runs a report.
 - **Free AI visibility check** (hosted only): how often ChatGPT mentions and cites your site when it answers real buyer questions.
 - **Your own data, your own account.** Each user signs in with their own Google account (OAuth 2.1). Analytics data is streamed to your AI client and not stored.
-- **Open source (MIT).** The code in this repository is the same code that runs the hosted connector, minus a few hosted-only extras.
+- **Open source (MIT).** The code in this repository is the same code that runs the hosted connectors, minus a few hosted-only extras.
 
 ## Use it in 30 seconds (hosted, free)
 
-Paste this URL into your AI client:
+Pick a connector and paste its URL into your AI client:
 
 | Connector | URL | Google scope | Tools (hosted) |
 |---|---|---|---|
-| Google Analytics 4 | `https://saveyourclicks.com/mcp/ga4?via=github` | `analytics.readonly` | 27 (all read) |
+| Google Analytics 4, **read-only** | `https://saveyourclicks.com/mcp/ga4?via=github` | `analytics.readonly` | 27 (all read) |
+| Google Analytics 4, **full access** | `https://saveyourclicks.com/mcp/ga4-full?via=github` | `analytics.readonly` + `analytics.edit` | 43 (29 read, 14 write) |
 
-It uses Streamable HTTP and OAuth 2.1 with dynamic client registration, so every client below only needs the URL; the first connection opens Google sign-in, where you pick the Google account that has access to your GA4 properties. The examples use the server name `saveyourclicks-ga4`.
+Start with read-only if you only want reports. Choose full access if you also want to change the configuration of your properties from chat. Full access includes every report tool, so you need only one of the two.
 
-> **Google sign-in note:** Google's review of the Analytics scope for this connector is still pending. Until it is finished, Google shows an "unverified app" screen at sign-in: choose **Advanced**, then continue to SaveYourClicks.
+Both use Streamable HTTP and OAuth 2.1 with dynamic client registration, so every client below only needs the URL; the first connection opens Google sign-in, where you pick the Google account that has access to your GA4 properties. The examples use the read-only URL and the server name `saveyourclicks-ga4`. For full access, use `https://saveyourclicks.com/mcp/ga4-full?via=github` and `saveyourclicks-ga4-full`.
+
+> **Google sign-in note:** Google has verified the read-only connector's use of `analytics.readonly`, so sign-in shows Google's usual consent screen. Google is still reviewing the full-access connector's `analytics.edit` access: until that is finished, Google shows an "unverified app" screen for it (choose **Advanced**, then **Go to saveyourclicks.com**) and limits it to 100 users.
 
 ### Claude (claude.ai, Claude Desktop, Claude mobile)
 
@@ -189,7 +194,7 @@ How it works:
 
 The free check measures ChatGPT only. To track every AI engine over time (ChatGPT, Gemini, Google AI Overviews, AI Mode, Claude, Perplexity and more), see [Outbloom AI visibility](https://outbloom.ai/ai-visibility).
 
-`check_ai_visibility` is part of the hosted connector only (powered by Outbloom). It is not included in the open-source code in this repository.
+`check_ai_visibility` is part of the hosted connectors only (powered by Outbloom). It is not included in the open-source code in this repository.
 
 ## What you can ask
 
@@ -204,11 +209,13 @@ The free check measures ChatGPT only. To track every AI engine over time (ChatGP
 - "At what hours and on which days do we get the most traffic?"
 - "Which Google Ads campaigns bring engaged sessions, according to GA4?"
 - "List every event and how often it fired in the last 30 days."
+- "Mark generate_lead as a key event." (full access: you see a preview and confirm first)
+- "Create a custom dimension for the plan_type parameter." (full access)
 - "Check my AI visibility for example.com." (hosted connector)
 
 ## Tools
 
-All tools are read-only. Every tool carries a human title and MCP annotations (`readOnlyHint: true`, `destructiveHint: false`), so clients such as Claude and ChatGPT know none of them can change anything.
+Every tool carries a human title and MCP annotations, so clients such as Claude and ChatGPT know which tools only read (`readOnlyHint: true`) and which can change something (`destructiveHint: true`). On the read-only connector every tool is a read tool. The full-access connector has the same report tools plus the property settings and write tools below.
 
 Reports that differ only in one breakdown are single tools with a selector parameter, such as `get_audience_breakdown` (`dimension`) or `get_traffic_acquisition` (`group_by`). The former one-dimension tools (`get_traffic_sources`, `get_channel_grouping`, `get_campaign_performance`, `get_top_pages`, `get_landing_pages`, `get_exit_pages`, `get_user_demographics`, `get_user_cities`, `get_user_language`, `get_user_age_gender`, `get_new_vs_returning`, `get_device_breakdown`, `get_browser_breakdown`, `get_os_breakdown`, `get_screen_resolution`, `get_hourly_traffic`, `get_day_of_week_traffic`, `get_event_by_page`, `get_event_by_source`, `get_ecommerce_overview`, `get_ecommerce_by_source`, `get_realtime_by_page`, `get_realtime_by_country`, `get_realtime_by_device`, `get_realtime_events`, `get_realtime_by_source`) are no longer listed but still answer when called by name, with the same output. `get_realtime_by_source` answers with a short explanation: GA4's Realtime API has no traffic-source dimension.
 
@@ -253,11 +260,6 @@ Reports that differ only in one breakdown are single tools with a selector param
 |---|---|---|---|
 | `get_audience_breakdown` | Get Audience Breakdown | Users by one `dimension`: country, city, language, age and gender, new vs returning, device, browser, OS or screen resolution | read |
 
-**Technology and devices**
-
-| Tool | Title | What it does | Access |
-|---|---|---|---|
-
 **Events and conversions**
 
 | Tool | Title | What it does | Access |
@@ -282,20 +284,62 @@ Reports that differ only in one breakdown are single tools with a selector param
 | `get_realtime_breakdown` | Get Real-time Breakdown | Users active in the last 30 minutes by page, country, device or event | read |
 | `get_realtime_last_minutes` | Get Realtime Users per Minute | Active users for each of the last N minutes | read |
 
-**Hosted extras** (hosted connector only, not in this repository)
+**Property settings** (full-access connector only)
+
+| Tool | Title | What it does | Access |
+|---|---|---|---|
+| `get_property_settings` | Get GA4 Property Settings | One property's configuration in a single call: key events, custom dimensions and metrics, data streams, Google Ads links, data retention | read |
+| `get_change_history` | Get Change History | Recent configuration changes from Google's change history: when, who and what | read |
+
+**Write tools** (full-access connector only, two-step confirm)
+
+| Tool | Title | What it does | Access |
+|---|---|---|---|
+| `mark_key_event` | Mark Event as Key Event | Count an event as a key event (conversion) from now on | write |
+| `unmark_key_event` | Unmark Key Event | Stop counting an event as a key event; the event itself is still collected | write |
+| `create_custom_dimension` | Create Custom Dimension | Make an event, user or item parameter available in reports | write |
+| `update_custom_dimension` | Update Custom Dimension | Rename a custom dimension or change its description | write |
+| `archive_custom_dimension` | Archive Custom Dimension | Remove a custom dimension from reports and free its slot (cannot be reversed) | write |
+| `create_custom_metric` | Create Custom Metric | Create a custom metric from a numeric event parameter | write |
+| `update_custom_metric` | Update Custom Metric | Rename a custom metric or change its description or unit | write |
+| `archive_custom_metric` | Archive Custom Metric | Remove a custom metric from reports and free its slot (cannot be reversed) | write |
+| `update_data_retention` | Update Data Retention | How long GA4 keeps event-level and user-level data | write |
+| `create_web_stream` | Create Web Data Stream | Create a web data stream and get its measurement ID (`G-...`) | write |
+| `rename_data_stream` | Rename Data Stream | Rename a data stream | write |
+| `link_google_ads` | Link Google Ads Account | Link a Google Ads account to the property | write |
+| `unlink_google_ads` | Unlink Google Ads Account | Remove the link to a Google Ads account | write |
+| `create_property` | Create GA4 Property | Create a new GA4 property in one of your accounts | write |
+
+**Hosted extras** (hosted connectors only, not in this repository)
 
 | Tool | Title | What it does | Access |
 |---|---|---|---|
 | `check_ai_visibility` | Check AI Visibility (ChatGPT) | The [free AI visibility check](#free-ai-visibility-check-hosted-connector): mention rate, position, citations, competitors and sources in ChatGPT answers | read |
 | `get_professional_help` | Get Professional Help | Contact options for hands-on analytics or SEO help; used only when you ask for it | read |
 
-**Counts:** hosted connector 27 tools (25 GA4 tools and 2 extras), all read-only. This repository: 25 tools, all read-only.
+**Counts:** hosted read-only 27 (25 GA4 tools and 2 extras); hosted full access 43 (29 read, 14 write). This repository: read-only server 25, full-access server 41 (27 read, 14 write).
+
+## Write tools and safety (full access)
+
+The write tools on `/mcp/ga4-full` never change anything in one call:
+
+1. **Preview.** The first call changes nothing. It returns a plain-language preview with the values before and after, any warnings, and a one-time confirm token, valid for 10 minutes and tied to your connection and those exact arguments.
+2. **Confirm.** Only after you say yes does the assistant call again with the token. The server checks the current state again and refuses if it changed since the preview.
+
+Guards on top of that:
+
+- At most 25 changes per connection in 24 hours.
+- No tool deletes a property, an account or a data stream.
+- The preview warns about what cannot be undone: archiving a custom dimension or metric, and a shorter data retention period, after which Google deletes the older event-level data.
+- Every preview and every change is logged with the values before and after and the result, and a finished change comes back with how to undo it where that is possible.
+- Your Google account needs a role that may edit the property; the connector cannot do more than your account can.
+- The write tools are annotated as destructive, so clients such as Claude also ask for your permission before running them.
 
 ## Privacy and security
 
 - **Your Analytics data is not stored.** It is fetched live with your own Google token and streamed to your AI client.
-- **What is kept:** OAuth tokens (MCP access token 24 hours, refresh token 90 days), your Google account email, and a log of which tools were called with their arguments (never the data Google returns).
-- **Read-only:** the connector asks only for `analytics.readonly` (plus your email) and cannot change anything in GA4.
+- **What is kept:** OAuth tokens (MCP access token 24 hours, refresh token 90 days), your Google account email, a log of which tools were called with their arguments (never the data Google returns), and for write tools a record of each change.
+- **Least privilege:** the read-only connector asks only for `analytics.readonly` (plus your email) and cannot change anything in GA4; only the full-access connector also asks for `analytics.edit`.
 - **Per-user isolation:** each user signs in with their own Google account and sees only the properties that account can access.
 - **Disconnect any time** at [Google Account permissions](https://myaccount.google.com/permissions), and remove the connector from your AI client.
 - **The AI visibility check** sends only the domain and the optional brand, country and language to the checker, never Analytics data.
@@ -307,11 +351,13 @@ Reports that differ only in one breakdown are single tools with a selector param
 |---|---|---|
 | Setup | Paste a URL, sign in with Google | Your own Google Cloud project, OAuth client and HTTPS server |
 | Cost | Free | Free (MIT); you pay for your own hosting |
-| Tools | 27 (all read) | 25 (all read) |
+| Read-only connector | 27 tools | 25 tools |
+| Full-access connector | 43 tools (29 read, 14 write) | 41 tools (27 read, 14 write) |
 | Free AI visibility check (`check_ai_visibility`) | Yes | No |
 | `get_professional_help` | Yes | No |
 | Standard, pivot, cohort, funnel and real-time reports | Yes | Yes |
-| Google OAuth app | Run by SaveYourClicks (Google's review of `analytics.readonly` pending) | Your own (needs Google's verification for public use) |
+| Two-step writes, limits, change log | Yes | Yes |
+| Google OAuth app | Run by SaveYourClicks (verified by Google for `analytics.readonly`; review of `analytics.edit` in progress) | Your own (needs Google's verification for public use) |
 | Updates | Automatic | `git pull` |
 
 Also left out of the open-source copy: the optional opt-in emails, the "Connected" page after sign-in (the server sends you straight back to your AI client instead), and a one-time reconnect notice. They load only when their files exist (`shared/optional.py`), so the core server runs without them.
@@ -326,51 +372,57 @@ cd google-analytics-mcp
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env        # then fill it in (see below)
-python ga4/run.py           # 127.0.0.1:8100, endpoint /mcp/ga4
+python ga4/run.py           # read-only server:   127.0.0.1:8100, endpoint /mcp/ga4
+python ga4_full/run.py      # full-access server: 127.0.0.1:8104, endpoint /mcp/ga4-full
 ```
 
 `requirements.txt` pins `mcp[cli]>=1.27.0,<2`. Keep the pin: mcp 2.x renamed FastMCP and breaks this code.
 
 **1. Google Cloud setup**
 
-1. In the [Google Cloud console](https://console.cloud.google.com/), create a project and enable the **Google Analytics Data API** and the **Google Analytics Admin API** (the Admin API lists your properties).
-2. Set up the OAuth consent screen and add the scopes `analytics.readonly` and `userinfo.email`. `analytics.readonly` is a sensitive scope: Google shows an "unverified app" screen until your app passes Google's verification, and while the app is in Testing only the test users you list can sign in.
-3. Create an OAuth client ID of type **Web application** with the authorized redirect URI `<MCP_BASE_URL>/mcp/ga4/callback`.
+1. In the [Google Cloud console](https://console.cloud.google.com/), create a project and enable the **Google Analytics Data API** and the **Google Analytics Admin API** (the Admin API lists your properties and makes the configuration changes).
+2. Set up the OAuth consent screen and add the scopes `analytics.readonly`, `analytics.edit` (full-access server only) and `userinfo.email`. The two Analytics scopes are sensitive: Google shows an "unverified app" screen until your app passes Google's verification, and while the app is in Testing only the test users you list can sign in.
+3. Create an OAuth client ID of type **Web application** with these authorized redirect URIs:
+   - `<MCP_BASE_URL>/mcp/ga4/callback`
+   - `<MCP_BASE_URL>/mcp/ga4-full/callback` (if the full-access server uses the same client)
 
 **2. Environment** (`.env`, every variable is documented in [`.env.example`](.env.example))
 
 | Variable | Required | Meaning |
 |---|---|---|
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | yes | The OAuth client from step 1 |
-| `MCP_BASE_URL` | yes | Public base URL, no trailing slash (for example `https://mcp.example.com`). The OAuth issuer, the endpoint `<base>/mcp/ga4` and the Google redirect URI are built from it |
+| `MCP_BASE_URL` | yes | Public base URL, no trailing slash (for example `https://mcp.example.com`). The OAuth issuer, the endpoints `<base>/mcp/ga4` and `<base>/mcp/ga4-full` and the Google redirect URIs are built from it |
+| `GA4FULL_GOOGLE_CLIENT_ID` / `GA4FULL_GOOGLE_CLIENT_SECRET` | no | A separate OAuth client for the full-access server; empty = the main client |
 
-Fixed in code: port 8100 on 127.0.0.1, SQLite database in `data/mcp.db`, MCP access token 24 hours, refresh token 90 days, stateless Streamable HTTP with JSON responses, OAuth 2.1 with dynamic client registration and PKCE.
+Fixed in code: ports 8100 (read-only) and 8104 (full access) on 127.0.0.1, SQLite database in `data/mcp.db`, MCP access token 24 hours, refresh token 90 days, stateless Streamable HTTP with JSON responses, OAuth 2.1 with dynamic client registration and PKCE.
 
 **3. Run it behind HTTPS**
 
-[`deploy/`](deploy/) has a systemd unit (`mcp-ga4-public.service`) and nginx location blocks (`nginx-ga4-public.conf`) for the MCP endpoint, the OAuth routes and the two `.well-known` metadata paths. Then add `<MCP_BASE_URL>/mcp/ga4` to your AI client like the hosted URL above.
+[`deploy/`](deploy/) has systemd units (`mcp-ga4-public.service`, `mcp-ga4full-public.service`) and nginx location blocks (`nginx-ga4-public.conf`, `nginx-ga4-full-public.conf`) for the MCP endpoint, the OAuth routes and the two `.well-known` metadata paths. Then add `<MCP_BASE_URL>/mcp/ga4` to your AI client like the hosted URL above.
 
 **4. Check it**
 
 ```bash
 curl https://mcp.example.com/mcp/ga4            # health check: "ok"
-python tests/test_annotations.py --env .env     # titles and read-only annotations of every tool
+python tests/test_annotations.py --env .env     # titles and read/write annotations of every tool
+python tests/test_ga4_full_writes.py            # write guard, with a fake Admin API (no Google account needed)
 ```
 
 **Layout**
 
 ```
-ga4/          GA4 server: tools (server.py), HTTP entry point (run.py) and stdio entry point (stdio.py)
+ga4/          read-only server: tools (server.py), HTTP entry point (run.py) and stdio entry point (stdio.py)
+ga4_full/     full-access server (run.py) and the guarded write tools (writes.py)
 shared/       OAuth 2.1 provider, Google callback, SQLite token store, annotations, tool-call log, config
 deploy/       systemd and nginx examples
-tests/        annotation checks
+tests/        annotation and write-guard checks
 ```
 
-**How it works:** the server is built on FastMCP (MCP Python SDK). It acts as an OAuth 2.1 authorization server for your AI client (dynamic client registration, PKCE) and hands the user on to Google's consent screen. Google tokens stay on the server; the client only gets its own MCP token. Each tool call uses the signed-in user's Google token to query the Google Analytics Data API (reports and real-time) or Admin API (property list) and returns the result directly.
+**How it works:** the server is built on FastMCP (MCP Python SDK). It acts as an OAuth 2.1 authorization server for your AI client (dynamic client registration, PKCE) and hands the user on to Google's consent screen. Google tokens stay on the server; the client only gets its own MCP token. Each tool call uses the signed-in user's Google token to query the Google Analytics Data API (reports and real-time) or Admin API (property list and configuration) and returns the result directly.
 
 ## Run locally over stdio (Docker or Python)
 
-For MCP clients that start a local process instead of connecting to a URL. This mode has no OAuth server and no web host: it uses one Google account, given as a refresh token. Without any Google settings the server still starts and lists its 25 tools, so you can inspect it first.
+For MCP clients that start a local process instead of connecting to a URL. This mode has no OAuth server and no web host: it runs the read-only server with one Google account, given as a refresh token. Without any Google settings the server still starts and lists its 25 tools, so you can inspect it first.
 
 ```bash
 docker build -t ga4-mcp .
@@ -410,16 +462,19 @@ This server is listed on [Glama](https://glama.ai/mcp/servers/yusofansari/google
 ## FAQ
 
 **Is it really free?**
-Yes. The hosted connector and the AI visibility check cost nothing, and the code is MIT-licensed. Your AI client may limit custom connectors by plan (for example one custom connector on the Claude Free plan).
+Yes. The hosted connectors and the AI visibility check cost nothing, and the code is MIT-licensed. Your AI client may limit custom connectors by plan (for example one custom connector on the Claude Free plan).
 
-**Why does Google show an "unverified app" screen?**
-`analytics.readonly` is a sensitive scope, and Google's review of it for this connector is still pending. Until it is finished, choose **Advanced**, then continue to SaveYourClicks. The connector stays read-only either way.
+**Read-only or full access: which should I add?**
+Read-only covers every report. Add full access only if you want to change the configuration of a property from chat. Every write needs your yes after a preview.
+
+**Does Google show an "unverified app" screen?**
+Not for the read-only connector: Google has finished its review of the `analytics.readonly` scope for it. For the full-access connector it does, until Google finishes reviewing `analytics.edit`: choose **Advanced**, then **Go to saveyourclicks.com**. If you run your own copy, your own OAuth app needs Google's verification before other people can use it without that screen.
 
 **Can the AI change my GA4 property?**
-No. Every tool is read-only and the connector only has the `analytics.readonly` scope.
+Not with the read-only connector: every tool is a read tool and it only has the `analytics.readonly` scope. The full-access connector can change the configuration of a property, but only after you approve a preview of each change, and it cannot delete a property, an account or a data stream.
 
 **Is my data stored?**
-No Analytics data is stored. Only OAuth tokens, your account email and a log of tool names and arguments are kept. See [Privacy and security](#privacy-and-security).
+No Analytics data is stored. Only OAuth tokens, your account email, a log of tool names and arguments and, for write tools, a record of each change are kept. See [Privacy and security](#privacy-and-security).
 
 **Which properties can it see?**
 Every GA4 property your Google account can access. Ask "list my GA4 properties" to see them, then name the one you want.
@@ -431,7 +486,7 @@ No. Google has retired Universal Analytics; this server uses the GA4 Data and Ad
 Any client that supports remote MCP servers over Streamable HTTP with OAuth: Claude, ChatGPT, Grok Build (formerly Cursor), VS Code, Claude Code, Codex, Grok, Devin, Kilo Code, Cline and the others listed above.
 
 **Is the AI visibility check in the open-source code?**
-No. It runs on the hosted connector only, because it calls Outbloom's API with a private key. It measures ChatGPT; for other AI engines and ongoing tracking, see [Outbloom](https://outbloom.ai/ai-visibility).
+No. It runs on the hosted connectors only, because it calls Outbloom's API with a private key. It measures ChatGPT; for other AI engines and ongoing tracking, see [Outbloom](https://outbloom.ai/ai-visibility).
 
 ## Links
 

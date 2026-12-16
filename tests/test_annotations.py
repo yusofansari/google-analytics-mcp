@@ -27,6 +27,7 @@ CONNECTORS = {
     "gsc.run": "gsc",
     "gsc_full.run": "gsc-full",
     "ga4.run": "ga4",
+    "ga4_full.run": "ga4-full",
     "google_ads.run": "gads",
 }
 

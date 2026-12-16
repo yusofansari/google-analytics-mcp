@@ -22,9 +22,15 @@ GADS_GOOGLE_CLIENT_SECRET = os.environ.get("GADS_GOOGLE_CLIENT_SECRET", "")
 # its own Cloud project, so the read-only /mcp/gsc connector stays unchanged.
 GSCFULL_GOOGLE_CLIENT_ID = os.environ.get("GSCFULL_GOOGLE_CLIENT_ID", "")
 GSCFULL_GOOGLE_CLIENT_SECRET = os.environ.get("GSCFULL_GOOGLE_CLIENT_SECRET", "")
+# Google Analytics 4 with write access: separate connector /mcp/ga4-full, optionally on
+# its own Cloud project (analytics.readonly + analytics.edit), so the read-only /mcp/ga4
+# connector and its Google verification stay unchanged.
+GA4FULL_GOOGLE_CLIENT_ID = os.environ.get("GA4FULL_GOOGLE_CLIENT_ID", "")
+GA4FULL_GOOGLE_CLIENT_SECRET = os.environ.get("GA4FULL_GOOGLE_CLIENT_SECRET", "")
 GOOGLE_CLIENTS = {
     "gads": (GADS_GOOGLE_CLIENT_ID, GADS_GOOGLE_CLIENT_SECRET),
     "gsc-full": (GSCFULL_GOOGLE_CLIENT_ID, GSCFULL_GOOGLE_CLIENT_SECRET),
+    "ga4-full": (GA4FULL_GOOGLE_CLIENT_ID, GA4FULL_GOOGLE_CLIENT_SECRET),
 }
 
 
@@ -60,6 +66,11 @@ GOOGLE_SCOPES = {
     ],
     "gsc": ["https://www.googleapis.com/auth/webmasters.readonly"],
     "gsc-full": ["https://www.googleapis.com/auth/webmasters"],
+    "ga4-full": [
+        "https://www.googleapis.com/auth/analytics.readonly",
+        "https://www.googleapis.com/auth/analytics.edit",
+        EMAIL_SCOPE,
+    ],
 }
 
 # Scopes asked for at the Google consent step only. GOOGLE_SCOPES is also sent

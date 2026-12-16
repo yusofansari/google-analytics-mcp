@@ -1,0 +1,18 @@
+# Example systemd unit. Assumes the repo is checked out at /opt/google-analytics-mcp with a
+# virtualenv in .venv and a .env file (see .env.example), running as user "mcp".
+# Install: sudo cp deploy/mcp-ga4full-public.service /etc/systemd/system/ && sudo systemctl enable --now mcp-ga4full-public
+[Unit]
+Description=Google Analytics 4 MCP server, full access (/mcp/ga4-full, port 8104)
+After=network.target
+
+[Service]
+Type=simple
+User=mcp
+WorkingDirectory=/opt/google-analytics-mcp
+EnvironmentFile=/opt/google-analytics-mcp/.env
+ExecStart=/opt/google-analytics-mcp/.venv/bin/python ga4_full/run.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

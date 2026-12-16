@@ -39,6 +39,14 @@ WRITE_TOOLS = {
         "submit_sitemap", "delete_sitemap", "add_site", "delete_site",
     }),
     "ga4": frozenset(),
+    # GA4 with write access (2026-12-14, ga4_full/writes.py): guarded Admin API changes
+    "ga4-full": frozenset({
+        "mark_key_event", "unmark_key_event",
+        "create_custom_dimension", "update_custom_dimension", "archive_custom_dimension",
+        "create_custom_metric", "update_custom_metric", "archive_custom_metric",
+        "update_data_retention", "create_web_stream", "rename_data_stream",
+        "link_google_ads", "unlink_google_ads", "create_property",
+    }),
     "gads": frozenset({
         "add_negative_keyword", "remove_negative_keyword", "update_campaign_budget",
         "pause_campaign", "enable_campaign", "pause_ad_group", "enable_ad_group",
@@ -235,6 +243,24 @@ TITLES.update({
     "get_realtime_breakdown": "Get Real-time Breakdown",
     "get_audience_performance": "Get Audience Performance",
     "get_auction_insights": "Get Auction Insights",
+})
+# GA4 with write access (ga4-full, 2026-12-14)
+TITLES.update({
+    "get_property_settings": "Get GA4 Property Settings",
+    "mark_key_event": "Mark Event as Key Event",
+    "unmark_key_event": "Unmark Key Event",
+    "create_custom_dimension": "Create Custom Dimension",
+    "update_custom_dimension": "Update Custom Dimension",
+    "archive_custom_dimension": "Archive Custom Dimension",
+    "create_custom_metric": "Create Custom Metric",
+    "update_custom_metric": "Update Custom Metric",
+    "archive_custom_metric": "Archive Custom Metric",
+    "update_data_retention": "Update Data Retention",
+    "create_web_stream": "Create Web Data Stream",
+    "rename_data_stream": "Rename Data Stream",
+    "link_google_ads": "Link Google Ads Account",
+    "unlink_google_ads": "Unlink Google Ads Account",
+    "create_property": "Create GA4 Property",
 })
 # "get_conversions" exists in GA4 (by date) and Google Ads (grouped): one neutral title.
 TITLES.setdefault("get_conversions", "Get Conversions")

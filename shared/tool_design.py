@@ -35,7 +35,7 @@ from mcp.server.fastmcp.tools.base import Tool
 log = logging.getLogger(__name__)
 
 # Connector key (shared/config.py service) -> design family.
-BASE = {"gsc": "gsc", "gsc-full": "gsc", "ga4": "ga4", "gads": "gads"}
+BASE = {"gsc": "gsc", "gsc-full": "gsc", "ga4": "ga4", "ga4-full": "ga4", "gads": "gads"}
 
 # Tools whose texts are owned elsewhere (variant-dependent or write tools).
 KEEP_DESCRIPTION = frozenset({
