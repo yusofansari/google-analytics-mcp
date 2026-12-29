@@ -51,8 +51,6 @@ Start with read-only if you only want reports. Choose full access if you also wa
 
 Both use Streamable HTTP and OAuth 2.1 with dynamic client registration, so every client below only needs the URL; the first connection opens Google sign-in, where you pick the Google account that has access to your GA4 properties. The examples use the read-only URL and the server name `saveyourclicks-ga4`. For full access, use `https://saveyourclicks.com/mcp/ga4-full?via=github` and `saveyourclicks-ga4-full`.
 
-> **Google sign-in note:** Google has verified both connectors (`analytics.readonly` for read-only, plus `analytics.edit` for full access), so sign-in shows Google's usual consent screen.
-
 ### Claude (claude.ai, Claude Desktop, Claude mobile)
 
 One click: use the **Add to Claude** button above. It opens Claude's "Add custom connector" dialog with the name and URL filled in; you review it and click **Add**.
@@ -466,9 +464,6 @@ Yes. The hosted connectors and the AI visibility check cost nothing, and the cod
 
 **Read-only or full access: which should I add?**
 Read-only covers every report. Add full access only if you want to change the configuration of a property from chat. Every write needs your yes after a preview.
-
-**Does Google show an "unverified app" screen?**
-No. Google has finished reviewing the Analytics access of both hosted connectors. If you run your own copy, your own OAuth app needs Google's verification before other people can use it without that screen.
 
 **Can the AI change my GA4 property?**
 Not with the read-only connector: every tool is a read tool and it only has the `analytics.readonly` scope. The full-access connector can change the configuration of a property, but only after you approve a preview of each change, and it cannot delete a property, an account or a data stream.
